@@ -1,0 +1,40 @@
+{
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+    // --- Configurações de Módulos (Corrigidas) ---
+    // Usamos NodeNext para garantir compatibilidade com "type": "module" no package.json
+    "module": "NodeNext",
+    "target": "ES2022", // Atualizado para uma versão moderna de Node.js
+    "moduleResolution": "NodeNext",
+    
+    // --- Ambiente ---
+    "types": ["node"], // Adicionado para garantir que os tipos do Node.js (process, console, etc.) sejam reconhecidos
+    "lib": ["es2022"], // Adicionado para incluir APIs modernas do JS
+    
+    // --- Configurações que Causavam o Erro (Ajustadas) ---
+    // Esta opção força a sintaxe estrita que quebra o ts-node-dev com imports simples
+    // Desabilitamos ou removemos:
+    "verbatimModuleSyntax": false, 
+    
+    // "isolatedModules": true pode, às vezes, causar problemas com ts-node-dev
+    "isolatedModules": true, // Mantido, mas se der erro, defina como false
+    
+    // "noUncheckedSideEffectImports": true (pode ser removido/desabilitado se causar conflito inicial)
+    // "noUncheckedSideEffectImports": false,
+
+    // --- Outras Configurações (Mantidas ou Limpas) ---
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    // Stricter Typechecking Options
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    
+    // Recommended Options
+    "strict": true,
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "moduleDetection": "force"
+  }
+}
